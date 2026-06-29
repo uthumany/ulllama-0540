@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* UthLmaan OS tokens */
+  --os-bg: #0b0d10;
+  --os-bg-2: #111418;
+  --os-surface: #161a1f;
+  --os-surface-2: #1c2127;
+  --os-border: #262c34;
+  --os-text: #e6e9ed;
+  --os-text-dim: #9aa4af;
+  --os-text-mute: #5c6670;
+  --os-accent: #f5a524;
+  --os-accent-2: #e8590c;
+  --os-green: #3fb950;
+  --os-red: #f85149;
+  --os-yellow: #d29922;
+
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-os-bg: var(--os-bg);
+  --color-os-bg-2: var(--os-bg-2);
+  --color-os-surface: var(--os-surface);
+  --color-os-surface-2: var(--os-surface-2);
+  --color-os-border: var(--os-border);
+  --color-os-text: var(--os-text);
+  --color-os-text-dim: var(--os-text-dim);
+  --color-os-text-mute: var(--os-text-mute);
+  --color-os-accent: var(--os-accent);
+  --color-os-accent-2: var(--os-accent-2);
+  --color-os-green: var(--os-green);
+  --color-os-red: var(--os-red);
+  --color-os-yellow: var(--os-yellow);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--os-border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--os-bg);
+  color: var(--os-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* thin scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--os-border);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #36404a;
+}
+
+/* xterm overrides */
+.xterm {
+  padding: 8px;
+  height: 100%;
+}
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* CodeMirror fill */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+}
+
+@keyframes win-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.win-in {
+  animation: win-in 0.18s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+.no-select {
+  user-select: none;
+}
+.allow-select,
+.allow-select * {
+  user-select: text;
+}
